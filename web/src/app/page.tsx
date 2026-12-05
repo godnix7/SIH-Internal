@@ -1,153 +1,79 @@
 import Link from 'next/link';
+import {
+  ArrowRight,
+  Building2,
+  HeartPulse,
+  MapPinned,
+  Phone,
+  Settings2,
+  ShieldCheck,
+} from 'lucide-react';
 import Footer from './components/Footer';
+import styles from './page.module.css';
+
+const ROLES = [
+  {
+    href: '/login/responder',
+    title: 'Police / SDRF',
+    text: 'Incident queue and dispatch',
+    Icon: ShieldCheck,
+  },
+  {
+    href: '/login/hospital',
+    title: 'Hospital',
+    text: 'Patient identity and records',
+    Icon: HeartPulse,
+  },
+  {
+    href: '/login/tourism',
+    title: 'Tourism Authority',
+    text: 'Analytics and zone broadcasting',
+    Icon: MapPinned,
+  },
+  {
+    href: '/login/admin',
+    title: 'System Admin',
+    text: 'System health and configuration',
+    Icon: Settings2,
+  },
+];
 
 export default function Home() {
   return (
-    <main
-      className="layout-container"
-      style={{
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px',
-        flexDirection: 'column',
-      }}
-    >
-      <div
-        className="glass"
-        style={{
-          padding: '48px',
-          borderRadius: '16px',
-          maxWidth: '800px',
-          width: '100%',
-          textAlign: 'center',
-          marginBottom: '24px',
-        }}
-      >
-        <h1 style={{ fontSize: '32px', marginBottom: '16px', color: 'var(--color-primary)' }}>
-          Yatri Shield
-        </h1>
-        <p
-          style={{
-            fontSize: '18px',
-            color: 'var(--color-on-surface-variant)',
-            marginBottom: '48px',
-          }}
-        >
-          Authority Command Center
+    <main className={styles.page}>
+      <section className={styles.hero}>
+        <span className={styles.badge}>
+          <Building2 size={14} aria-hidden="true" /> Authority Command Center
+        </span>
+        <h1 className={styles.title}>Yatri Shield</h1>
+        <p className={styles.lead}>
+          Offline-first tourist safety for India. Choose your role to sign in and coordinate trips,
+          zones and SOS response.
         </p>
+      </section>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '24px',
-          }}
-        >
-          <Link
-            href="/login/responder"
-            className="glass"
-            style={{
-              padding: '32px 24px',
-              borderRadius: '12px',
-              transition: 'transform 0.2s',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textDecoration: 'none',
-            }}
-          >
-            <span style={{ fontSize: '48px', marginBottom: '16px' }}></span>
-            <h2 style={{ fontSize: '18px', fontWeight: '600' }}>Police / SDRF</h2>
-            <p
-              style={{
-                fontSize: '14px',
-                color: 'var(--color-on-surface-variant)',
-                marginTop: '8px',
-              }}
-            >
-              Incident queue &amp; dispatch
-            </p>
+      <nav className={styles.grid} aria-label="Sign in by role">
+        {ROLES.map(({ href, title, text, Icon }) => (
+          <Link key={href} href={href} className={`glass ${styles.card}`}>
+            <span className={styles.icon} aria-hidden="true">
+              <Icon size={24} />
+            </span>
+            <h2 className={styles.cardTitle}>{title}</h2>
+            <p className={styles.cardText}>{text}</p>
+            <span className={styles.go}>
+              Sign in <ArrowRight size={16} aria-hidden="true" />
+            </span>
           </Link>
+        ))}
+      </nav>
 
-          <Link
-            href="/login/hospital"
-            className="glass"
-            style={{
-              padding: '32px 24px',
-              borderRadius: '12px',
-              transition: 'transform 0.2s',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textDecoration: 'none',
-            }}
-          >
-            <span style={{ fontSize: '48px', marginBottom: '16px' }}></span>
-            <h2 style={{ fontSize: '18px', fontWeight: '600' }}>Hospital</h2>
-            <p
-              style={{
-                fontSize: '14px',
-                color: 'var(--color-on-surface-variant)',
-                marginTop: '8px',
-              }}
-            >
-              Patient identity &amp; records
-            </p>
-          </Link>
-
-          <Link
-            href="/login/tourism"
-            className="glass"
-            style={{
-              padding: '32px 24px',
-              borderRadius: '12px',
-              transition: 'transform 0.2s',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textDecoration: 'none',
-            }}
-          >
-            <span style={{ fontSize: '48px', marginBottom: '16px' }}>️</span>
-            <h2 style={{ fontSize: '18px', fontWeight: '600' }}>Tourism Authority</h2>
-            <p
-              style={{
-                fontSize: '14px',
-                color: 'var(--color-on-surface-variant)',
-                marginTop: '8px',
-              }}
-            >
-              Analytics &amp; zone broadcasting
-            </p>
-          </Link>
-
-          <Link
-            href="/login/admin"
-            className="glass"
-            style={{
-              padding: '32px 24px',
-              borderRadius: '12px',
-              transition: 'transform 0.2s',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textDecoration: 'none',
-            }}
-          >
-            <span style={{ fontSize: '48px', marginBottom: '16px' }}>️</span>
-            <h2 style={{ fontSize: '18px', fontWeight: '600' }}>System Admin</h2>
-            <p
-              style={{
-                fontSize: '14px',
-                color: 'var(--color-on-surface-variant)',
-                marginTop: '8px',
-              }}
-            >
-              System health &amp; config
-            </p>
-          </Link>
-        </div>
-      </div>
+      <p className={`glass ${styles.notice}`}>
+        <Phone size={18} aria-hidden="true" />
+        <span>
+          In an emergency, call <strong>112</strong> first. This portal complements, and never
+          replaces, emergency services.
+        </span>
+      </p>
       <Footer />
     </main>
   );
